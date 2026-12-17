@@ -18,7 +18,7 @@
 <meta name="twitter:title" content="Mr Black Hats Store | Hardware Security Labs">
 <meta name="twitter:description" content="Order ready-to-plug pentest devices, 4K wiring blueprints & exploit codes.">
 <meta name="twitter:image" content="https://mrblackhats.store/preview.png">
-<link rel="icon" type="image/png" href="https://mrblackhats.store/preview.png">
+<link rel="icon" type="image/png" href="logo.png">
 
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -114,7 +114,11 @@ body::before {
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes modalPop { from { opacity: 0; transform: scale(0.94) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
 @keyframes cardFadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-.animate-card { animation: cardFadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes floatHero { 0%, 100% { transform: translateY(0px); box-shadow: 0 18px 40px -10px rgba(56, 189, 248, 0.35); } 50% { transform: translateY(-8px); box-shadow: 0 26px 50px -8px rgba(251, 191, 36, 0.35); } }
+@keyframes shimmerText { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+.hero-logo-float { animation: floatHero 4s ease-in-out infinite; }
+.shimmer-text { background-size: 200% auto; animation: shimmerText 4s linear infinite; }
+.animate-card { animation: cardFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @keyframes floatWatermark { 0% { transform: translate(10px, 10px); } 50% { transform: translate(140px, 100px); } 100% { transform: translate(10px, 10px); } }
 .drm-watermark { position: absolute; pointer-events: none; z-index: 50; opacity: 0.18; font-size: 13px; font-weight: 700; color: #38bdf8; animation: floatWatermark 12s infinite ease-in-out; }
 #securityShield { display: none; position: fixed; inset: 0; background: #000; z-index: 999999; color: #ef4444; font-family: monospace; align-items: center; justify-content: center; text-align: center; padding: 20px; }
@@ -164,9 +168,12 @@ body::before {
 <header class="sticky top-0 z-40 bg-surface-base/85 backdrop-blur-xl border-b border-slate-800/80">
   <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:h-20 flex flex-wrap items-center justify-between gap-2">
     <a href="#" class="flex items-center gap-2.5 group">
-      <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-cyan-600 via-sky-500 to-amber-400 p-[1.5px] shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
-        <div class="w-full h-full bg-surface-base rounded-[10px] flex items-center justify-center text-amber-400">
-          <i data-lucide="cpu" class="w-5 h-5"></i>
+      <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-cyan-600 via-sky-500 to-amber-400 p-[1.5px] shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform overflow-hidden">
+        <div class="w-full h-full bg-surface-base rounded-[10px] flex items-center justify-center overflow-hidden">
+          <img src="logo.png" alt="MBH Logo" class="w-full h-full object-contain p-0.5" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div style="display:none" class="w-full h-full items-center justify-center p-1">
+            <svg viewBox="0 0 100 100" class="w-full h-full"><path d="M22 46 Q50 38 78 46 L70 22 Q50 18 30 22 Z" fill="#0b101b" stroke="#38bdf8" stroke-width="3"/><ellipse cx="50" cy="46" rx="40" ry="7" fill="#0b101b" stroke="#38bdf8" stroke-width="3"/><path d="M26 39 Q50 34 74 39 L72 44 Q50 39 28 44 Z" fill="#fbbf24"/><rect x="37" y="55" width="26" height="24" rx="5" fill="#05070c" stroke="#fbbf24" stroke-width="3.5"/><path d="M44 62 V72 M50 61 V73 M56 62 V72 M44 67 H56" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/><path d="M37 61 H22 M37 67 H18 M37 73 H24 M63 61 H78 M63 67 H82 M63 73 H76 M50 79 V93" stroke="#fbbf24" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+          </div>
         </div>
       </div>
       <div>
@@ -197,13 +204,21 @@ body::before {
 
 <!-- HERO WITH 3D BACKGROUND -->
 <section class="relative pt-10 pb-10 sm:pt-14 sm:pb-14 px-4 overflow-hidden">
-  <canvas id="hero3dCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-60"></canvas>
+  <canvas id="hero3dCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-90"></canvas>
   <div class="relative z-10 max-w-5xl mx-auto text-center">
+    <div class="mx-auto w-20 h-20 sm:w-24 sm:h-24 mb-4 rounded-2xl bg-gradient-to-tr from-cyan-500/60 via-slate-900 to-amber-400/60 p-[1.5px] shadow-2xl shadow-cyan-500/30 hero-logo-float">
+      <div class="w-full h-full bg-[#05070c] rounded-[15px] flex items-center justify-center overflow-hidden">
+        <img src="logo.png" alt="Mr Black Hats Store Logo" class="w-full h-full object-contain p-1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div style="display:none" class="w-full h-full items-center justify-center p-2">
+          <svg viewBox="0 0 100 100" class="w-full h-full"><path d="M22 46 Q50 38 78 46 L70 22 Q50 18 30 22 Z" fill="#0b101b" stroke="#38bdf8" stroke-width="2.5"/><ellipse cx="50" cy="46" rx="40" ry="7" fill="#0b101b" stroke="#38bdf8" stroke-width="2.5"/><path d="M26 39 Q50 34 74 39 L72 44 Q50 39 28 44 Z" fill="#fbbf24"/><rect x="37" y="55" width="26" height="24" rx="5" fill="#05070c" stroke="#fbbf24" stroke-width="3"/><path d="M44 62 V72 M50 61 V73 M56 62 V72 M44 67 H56" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/><path d="M37 61 H22 L16 56 M37 67 H18 M37 73 H24 L18 78 M63 61 H78 L84 56 M63 67 H82 M63 73 H76 L82 78 M45 79 V90 M50 79 V93 M55 79 V90" stroke="#fbbf24" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+    </div>
     <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300 text-[11px] font-semibold mb-4 shadow-sm">
       <i data-lucide="shield" class="w-3.5 h-3.5 text-amber-400"></i> Precision Hardware • Build Masterclasses • Firmware Codes
     </div>
     <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight max-w-3xl mx-auto leading-[1.15]">
-      Handcrafted Pentest Tools, <span class="bg-gradient-to-r from-sky-400 via-cyan-300 to-amber-300 bg-clip-text text-transparent">Wiring Tutorials & Exploit Codes</span>
+      Handcrafted Pentest Tools, <span class="shimmer-text bg-gradient-to-r from-sky-400 via-amber-300 to-cyan-400 bg-clip-text text-transparent">Wiring Tutorials & Exploit Codes</span>
     </h1>
     <p class="max-w-2xl mx-auto text-slate-400 text-xs sm:text-sm mt-3.5 leading-relaxed">
       Order bench-tested hardware devices with live inventory status, 4K assembly blueprints, or verified Arduino/Python firmwares.
@@ -498,19 +513,8 @@ body::before {
       <form onsubmit="handleAdminLogin(event)" class="space-y-4 text-xs">
         <div><label class="lbl">Admin Number</label><input type="tel" id="adminAuthNumber" required placeholder="Enter authorized mobile number" autocomplete="off" class="inp"></div>
         <div><label class="lbl">Master Password</label><input type="password" id="adminAuthPassword" required placeholder="Enter master password" autocomplete="off" class="inp"></div>
+        <div id="adminLoginMsg" class="hidden text-[11px] font-semibold px-3 py-2 rounded-lg"></div>
         <button type="submit" class="w-full py-2.5 bg-brand-600 hover:bg-brand-500 text-white font-semibold rounded-lg mt-2 btn-anim">Authenticate & Enter</button>
-      </form>
-      <div class="mt-4 text-center"><button onclick="toggleAdminResetView(true)" class="text-xs text-amber-400 hover:underline">Forgot / Reset Admin Credentials?</button></div>
-    </div>
-
-    <div id="adminResetView" class="max-w-sm mx-auto py-6 hidden">
-      <div class="text-center mb-5"><i data-lucide="key-round" class="w-8 h-8 text-amber-400 mx-auto mb-2"></i><h4 class="font-bold text-white text-base">Owner-Only Credential Reset</h4><p class="text-xs text-slate-400 mt-1">Enter your private Secret Recovery Key. 3 failed attempts will lock the portal.</p></div>
-      <form onsubmit="handleAdminCredentialReset(event)" class="space-y-3 text-xs">
-        <div><label class="lbl">Private Recovery Key *</label><input type="password" id="resetRecoveryKey" required placeholder="Enter your private recovery key" autocomplete="off" class="inp font-mono"></div>
-        <div><label class="lbl">New Admin Mobile Number *</label><input type="tel" id="resetNewAdminPhone" required placeholder="Enter new authorized mobile number" class="inp"></div>
-        <div><label class="lbl">New Master Password *</label><input type="password" id="resetNewAdminPass" required placeholder="Create new strong password" class="inp"></div>
-        <button type="submit" class="w-full py-2.5 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded-lg btn-anim">Reset & Save Credentials</button>
-        <button type="button" onclick="toggleAdminResetView(false)" class="w-full py-2 bg-slate-800 text-slate-300 rounded-lg">Back to Login</button>
       </form>
     </div>
 
@@ -708,9 +712,33 @@ body::before {
 <script>
 const $ = id => document.getElementById(id);
 document.addEventListener('contextmenu', e => e.preventDefault());
-document.addEventListener('keydown', e => {
-  if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I','i','J','j','C','c'].includes(e.key)) || (e.ctrlKey && ['U','u','S','s'].includes(e.key))) { e.preventDefault(); return false; }
+document.addEventListener('dragstart', e => e.preventDefault());
+document.addEventListener('copy', e => {
+  if (!['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) e.preventDefault();
 });
+document.addEventListener('keydown', e => {
+  const k = (e.key || '').toUpperCase();
+  const ctrlOrCmd = e.ctrlKey || e.metaKey;
+  if (
+    k === 'F12' ||
+    (ctrlOrCmd && e.shiftKey && ['I', 'J', 'C', 'K'].includes(k)) ||
+    (ctrlOrCmd && e.altKey && ['I', 'J', 'C', 'U'].includes(k)) ||
+    (ctrlOrCmd && ['U', 'S'].includes(k))
+  ) {
+    e.preventDefault();
+    e.stopPropagation();
+    return false;
+  }
+});
+setInterval(() => {
+  if (window.self === window.top && window.innerWidth >= 900 && !('ontouchstart' in window)) {
+    const devOpen = (window.outerWidth - window.innerWidth > 260) || (window.outerHeight - window.innerHeight > 260);
+    if (devOpen) {
+      try { console.clear(); } catch (e) {}
+      $('securityShield').style.display = 'flex';
+    }
+  }
+}, 1200);
 window.addEventListener('blur', () => {
   if (document.activeElement && document.activeElement.tagName === 'IFRAME') return;
   if (!$('drmViewerModal').classList.contains('hidden')) $('securityShield').style.display = 'flex';
@@ -731,9 +759,7 @@ function showToast(msg, type = 'info') {
   setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.3s'; setTimeout(() => el.remove(), 300); }, 3200);
 }
 
-const _H1 = "ac9b0210c602b47793e8c2c7f34082b8f6dc2791c3c645c4b4897fdf44a5478a";
-const _H2 = "d84ff7f811dc3effa3c269d2ed7352c84bac82ab895ede51fe56bd6466143d7c";
-const _RKH = "28dd76690303b3cff6fb7df0eccc8326bfe83d55de874f80df8909d4516e68f4";
+const _H1 = "0ec422255588f9c1701eb7302a2534febf498c7a5f936e52bd7cf537bae8cba3";
 const DEFAULT_RZP_KEY = "rzp_live_Td6nlSJ9Jw15sR";
 
 let baked = {};
@@ -746,8 +772,7 @@ let appConfig = {
   razorpayKey: baked.razorpayKey || storedConfig.razorpayKey || DEFAULT_RZP_KEY,
   upiId: baked.upiId || storedConfig.upiId || "8081275719-2@ybl",
   whatsappNo: baked.whatsappNo || storedConfig.whatsappNo || "919196103278",
-  adminHash: localStorage.getItem('mbh_admin_hash') || baked.adminHash || _H1,
-  recoveryHash: localStorage.getItem('mbh_recovery_hash') || baked.recoveryHash || _RKH
+  adminHash: localStorage.getItem('mbh_admin_hash') || baked.adminHash || _H1
 };
 localStorage.setItem('mbh_config', JSON.stringify(appConfig));
 
@@ -812,10 +837,58 @@ function initSupabase() {
   }
 }
 
+function sha256Fallback(ascii) {
+  const rightRotate = (v, a) => (v >>> a) | (v << (32 - a));
+  const maxWord = Math.pow(2, 32), words = [];
+  let i, j, result = '';
+  const asciiBitLength = ascii.length * 8;
+  let hash = [], k = [], primeCounter = 0;
+  const isComposite = {};
+  for (let candidate = 2; primeCounter < 64; candidate++) {
+    if (!isComposite[candidate]) {
+      for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+      hash[primeCounter] = (Math.pow(candidate, .5) * maxWord) | 0;
+      k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+    }
+  }
+  ascii += '\x80';
+  while (ascii.length % 64 - 56) ascii += '\x00';
+  for (i = 0; i < ascii.length; i++) {
+    j = ascii.charCodeAt(i);
+    words[i >> 2] |= j << ((3 - i) % 4) * 8;
+  }
+  words[words.length] = (asciiBitLength / maxWord) | 0;
+  words[words.length] = asciiBitLength;
+  for (j = 0; j < words.length;) {
+    const w = words.slice(j, j += 16), oldHash = hash;
+    hash = hash.slice(0, 8);
+    for (i = 0; i < 64; i++) {
+      const w15 = w[i - 15], w2 = w[i - 2], a = hash[0], e = hash[4];
+      const temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i] + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+      const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+      hash = [(temp1 + temp2) | 0].concat(hash);
+      hash[4] = (hash[4] + temp1) | 0;
+    }
+    for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+  }
+  for (i = 0; i < 8; i++) {
+    for (j = 3; j + 1; j--) {
+      const b = (hash[i] >> (j * 8)) & 255;
+      result += ((b < 16) ? 0 : '') + b.toString(16);
+    }
+  }
+  return result;
+}
+
 async function computeSHA256(str) {
-  const buf = new TextEncoder().encode(str);
-  const hashBuf = await crypto.subtle.digest('SHA-256', buf);
-  return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  try {
+    if (window.crypto && window.crypto.subtle) {
+      const buf = new TextEncoder().encode(str);
+      const hashBuf = await crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+  } catch (e) {}
+  return sha256Fallback(unescape(encodeURIComponent(str)));
 }
 
 function getDeviceFingerprint() {
@@ -884,7 +957,7 @@ function downloadUpdatedHtml() {
   const newBaked = {
     version: Date.now(), hardware: hardwareItems, videos: videoItems, codes: codeItems, reviews: reviews, coupons: coupons,
     supabaseUrl: appConfig.supabaseUrl, supabaseKey: appConfig.supabaseKey, razorpayKey: appConfig.razorpayKey,
-    upiId: appConfig.upiId, whatsappNo: appConfig.whatsappNo, adminHash: appConfig.adminHash, recoveryHash: appConfig.recoveryHash
+    upiId: appConfig.upiId, whatsappNo: appConfig.whatsappNo, adminHash: appConfig.adminHash
   };
   $('mbhBakedState').textContent = JSON.stringify(newBaked);
   $('adminPortalModal').classList.add('hidden');
@@ -897,48 +970,81 @@ function downloadUpdatedHtml() {
   showToast("Updated index.html downloaded!", "success");
 }
 
-/* 3D INTERACTIVE NEURAL CYBER-CONSTELLATION & GRID */
+/* 3D INTERACTIVE NEURAL CYBER-MATRIX, ORBITAL RINGS & FLOATING CHIP */
 function initHero3D() {
   const canvas = $('hero3dCanvas');
   if (!canvas || !window.THREE) return;
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(55, canvas.clientWidth / (canvas.clientHeight || 380), 0.1, 100);
-  camera.position.set(0, 0.8, 7.5);
+  const camera = new THREE.PerspectiveCamera(55, canvas.clientWidth / (canvas.clientHeight || 420), 0.1, 100);
+  camera.position.set(0, 0.9, 7.6);
   const resize = () => {
-    const w = canvas.parentElement.clientWidth, h = canvas.parentElement.clientHeight || 380;
+    const w = canvas.parentElement.clientWidth, h = canvas.parentElement.clientHeight || 420;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
   };
   resize(); window.addEventListener('resize', resize);
 
-  // Subtle 3D perspective cyber-grid floor
-  const grid = new THREE.GridHelper(32, 36, 0x0284c7, 0x0f172a);
-  grid.position.y = -2.4;
+  // Moving 3D perspective cyber-grid floor
+  const grid = new THREE.GridHelper(36, 40, 0x38bdf8, 0x0c4a6e);
+  grid.position.y = -2.35;
   grid.material.transparent = true;
-  grid.material.opacity = 0.35;
+  grid.material.opacity = 0.42;
   scene.add(grid);
 
+  // Dual futuristic orbital rings (cyan & champagne gold)
+  const ring1 = new THREE.Mesh(
+    new THREE.TorusGeometry(3.2, 0.022, 12, 96),
+    new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.38 })
+  );
+  ring1.rotation.x = Math.PI / 2.6;
+  ring1.position.z = -1.5;
+  scene.add(ring1);
+
+  const ring2 = new THREE.Mesh(
+    new THREE.TorusGeometry(2.5, 0.018, 12, 84),
+    new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.32 })
+  );
+  ring2.rotation.y = Math.PI / 3;
+  ring2.rotation.x = Math.PI / 4;
+  ring2.position.z = -1.5;
+  scene.add(ring2);
+
+  // Floating 3D cyber-chip core
+  const chipGroup = new THREE.Group();
+  const chipBody = new THREE.Mesh(
+    new THREE.BoxGeometry(1.15, 0.18, 1.15),
+    new THREE.MeshBasicMaterial({ color: 0x0284c7, wireframe: true, transparent: true, opacity: 0.45 })
+  );
+  const chipCore = new THREE.Mesh(
+    new THREE.OctahedronGeometry(0.38, 0),
+    new THREE.MeshBasicMaterial({ color: 0xfbbf24, wireframe: true, transparent: true, opacity: 0.55 })
+  );
+  chipGroup.add(chipBody);
+  chipGroup.add(chipCore);
+  chipGroup.position.set(0, 0.25, -2.0);
+  scene.add(chipGroup);
+
   // Floating neural nodes (cyan & champagne gold)
-  const nodeCount = 64;
+  const nodeCount = 85;
   const nodes = [];
   const pPos = new Float32Array(nodeCount * 3);
   const pCol = new Float32Array(nodeCount * 3);
   const cCyan = new THREE.Color(0x38bdf8), cGold = new THREE.Color(0xfbbf24);
 
   for (let i = 0; i < nodeCount; i++) {
-    const x = (Math.random() - 0.5) * 14;
-    const y = (Math.random() - 0.5) * 5.5;
-    const z = (Math.random() - 0.5) * 6;
-    nodes.push({ x, y, z, vx: (Math.random() - 0.5) * 0.012, vy: (Math.random() - 0.5) * 0.01, vz: (Math.random() - 0.5) * 0.008 });
+    const x = (Math.random() - 0.5) * 15;
+    const y = (Math.random() - 0.5) * 5.8;
+    const z = (Math.random() - 0.5) * 6.5;
+    nodes.push({ x, y, z, vx: (Math.random() - 0.5) * 0.018, vy: (Math.random() - 0.5) * 0.014, vz: (Math.random() - 0.5) * 0.01 });
     pPos[i * 3] = x; pPos[i * 3 + 1] = y; pPos[i * 3 + 2] = z;
-    const col = i % 4 === 0 ? cGold : cCyan;
+    const col = i % 3 === 0 ? cGold : cCyan;
     pCol[i * 3] = col.r; pCol[i * 3 + 1] = col.g; pCol[i * 3 + 2] = col.b;
   }
 
   const pGeo = new THREE.BufferGeometry();
   pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
   pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
-  const pts = new THREE.Points(pGeo, new THREE.PointsMaterial({ size: 0.11, vertexColors: true, transparent: true, opacity: 0.9 }));
+  const pts = new THREE.Points(pGeo, new THREE.PointsMaterial({ size: 0.16, vertexColors: true, transparent: true, opacity: 0.95 }));
   scene.add(pts);
 
   // Dynamic connecting neural lines
@@ -946,32 +1052,33 @@ function initHero3D() {
   const lPos = new Float32Array(maxLines * 6);
   const lGeo = new THREE.BufferGeometry();
   lGeo.setAttribute('position', new THREE.BufferAttribute(lPos, 3));
-  const lines = new THREE.LineSegments(lGeo, new THREE.LineBasicMaterial({ color: 0x06b6d4, transparent: true, opacity: 0.22 }));
+  const lines = new THREE.LineSegments(lGeo, new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.36 }));
   scene.add(lines);
 
   let mx = 0, my = 0;
   window.addEventListener('mousemove', e => {
-    mx = (e.clientX / window.innerWidth - 0.5) * 1.4;
-    my = (e.clientY / window.innerHeight - 0.5) * 0.9;
+    mx = (e.clientX / window.innerWidth - 0.5) * 1.6;
+    my = (e.clientY / window.innerHeight - 0.5) * 1.0;
   });
 
   function tick() {
     requestAnimationFrame(tick);
+    const t = Date.now() * 0.001;
     const posArr = pGeo.attributes.position.array;
     let lineIdx = 0;
 
     for (let i = 0; i < nodeCount; i++) {
       const n = nodes[i];
       n.x += n.vx; n.y += n.vy; n.z += n.vz;
-      if (Math.abs(n.x) > 7) n.vx *= -1;
-      if (Math.abs(n.y) > 2.8) n.vy *= -1;
-      if (Math.abs(n.z) > 3) n.vz *= -1;
+      if (Math.abs(n.x) > 7.5) n.vx *= -1;
+      if (Math.abs(n.y) > 2.9) n.vy *= -1;
+      if (Math.abs(n.z) > 3.2) n.vz *= -1;
       posArr[i * 3] = n.x; posArr[i * 3 + 1] = n.y; posArr[i * 3 + 2] = n.z;
 
       for (let j = i + 1; j < nodeCount; j++) {
         const m = nodes[j];
         const dx = n.x - m.x, dy = n.y - m.y, dz = n.z - m.z;
-        if (dx * dx + dy * dy + dz * dz < 6.2) {
+        if (dx * dx + dy * dy + dz * dz < 6.5) {
           lPos[lineIdx++] = n.x; lPos[lineIdx++] = n.y; lPos[lineIdx++] = n.z;
           lPos[lineIdx++] = m.x; lPos[lineIdx++] = m.y; lPos[lineIdx++] = m.z;
         }
@@ -981,9 +1088,17 @@ function initHero3D() {
     lGeo.setDrawRange(0, lineIdx / 3);
     lGeo.attributes.position.needsUpdate = true;
 
-    grid.position.z = (Date.now() * 0.0006) % 0.88;
-    camera.position.x += (mx - camera.position.x) * 0.04;
-    camera.position.y += (0.8 - my - camera.position.y) * 0.04;
+    ring1.rotation.z += 0.004;
+    ring1.rotation.y = Math.sin(t * 0.5) * 0.35;
+    ring2.rotation.z -= 0.005;
+    ring2.rotation.x = Math.cos(t * 0.4) * 0.45;
+    chipGroup.rotation.y += 0.008;
+    chipGroup.rotation.x = Math.sin(t * 0.7) * 0.25;
+    chipGroup.position.y = 0.25 + Math.sin(t * 1.4) * 0.18;
+
+    grid.position.z = (Date.now() * 0.0009) % 0.9;
+    camera.position.x += (mx - camera.position.x) * 0.05;
+    camera.position.y += (0.9 - my - camera.position.y) * 0.05;
     camera.lookAt(0, 0, 0);
     renderer.render(scene, camera);
   }
@@ -1365,11 +1480,10 @@ function closeDrmViewer() { $('drmViewerBody').innerHTML = ''; $('drmViewerModal
 /* ADMIN PORTAL */
 function handleAdminButtonClick() { if (isAdminLoggedIn) showAdminDashboard(); else showAdminLogin(); $('adminPortalModal').classList.remove('hidden'); lucide.createIcons(); }
 function closeAdminPortal() { $('adminPortalModal').classList.add('hidden'); }
-function showAdminLogin() { $('adminLoginView').classList.remove('hidden'); $('adminResetView').classList.add('hidden'); $('adminDashboardView').classList.add('hidden'); $('adminLogoutBtn').classList.add('hidden'); $('adminExportBtn').classList.add('hidden'); }
-function toggleAdminResetView(show) { $('adminLoginView').classList.toggle('hidden', show); $('adminResetView').classList.toggle('hidden', !show); lucide.createIcons(); }
+function showAdminLogin() { $('adminLoginView').classList.remove('hidden'); $('adminDashboardView').classList.add('hidden'); $('adminLogoutBtn').classList.add('hidden'); $('adminExportBtn').classList.add('hidden'); }
 
 function showAdminDashboard() {
-  $('adminLoginView').classList.add('hidden'); $('adminResetView').classList.add('hidden');
+  $('adminLoginView').classList.add('hidden');
   $('adminDashboardView').classList.remove('hidden'); $('adminLogoutBtn').classList.remove('hidden'); $('adminExportBtn').classList.remove('hidden');
   $('cfgSupabaseUrl').value = appConfig.supabaseUrl || ''; $('cfgSupabaseKey').value = appConfig.supabaseKey || '';
   $('cfgRazorpayKey').value = appConfig.razorpayKey || DEFAULT_RZP_KEY; $('cfgUpiId').value = appConfig.upiId || '8081275719-2@ybl';
@@ -1377,27 +1491,62 @@ function showAdminDashboard() {
   renderAdminLists(); renderAdminOrders(); lucide.createIcons();
 }
 
-async function handleAdminLogin(e) {
-  e.preventDefault();
-  const h = await computeSHA256(`${$('adminAuthNumber').value.trim()}:${$('adminAuthPassword').value.trim()}`);
-  if (h === appConfig.adminHash || h === _H1 || h === _H2) { isAdminLoggedIn = true; localStorage.setItem('mbh_is_admin', 'true'); showAdminDashboard(); renderCatalogue(); showToast("Admin authenticated!", "success"); }
-  else showToast("Authentication Failed: Invalid Admin Credentials.", "error");
+function showAdminMsg(elId, msg, isErr = true) {
+  const el = $(elId);
+  if (!el) return;
+  el.textContent = msg;
+  el.className = isErr
+    ? "text-[11px] font-semibold px-3 py-2 rounded-lg bg-red-950/70 border border-red-700 text-red-300"
+    : "text-[11px] font-semibold px-3 py-2 rounded-lg bg-emerald-950/70 border border-emerald-700 text-emerald-300";
 }
 
-async function handleAdminCredentialReset(e) {
+function checkAdminLockout(msgElId) {
+  const until = Number(localStorage.getItem('mbh_adm_lock_until') || 0);
+  if (Date.now() < until) {
+    const mins = Math.ceil((until - Date.now()) / 60000);
+    const m = `Too many failed attempts. Locked for ${mins} min(s).`;
+    showAdminMsg(msgElId, m, true);
+    showToast(m, "error");
+    return true;
+  }
+  return false;
+}
+
+function recordAdminFail(msgElId) {
+  const fails = Number(localStorage.getItem('mbh_adm_fails') || 0) + 1;
+  localStorage.setItem('mbh_adm_fails', String(fails));
+  if (fails >= 3) {
+    localStorage.setItem('mbh_adm_lock_until', String(Date.now() + 15 * 60 * 1000));
+    localStorage.setItem('mbh_adm_fails', '0');
+    const m = "Security Lockout: Admin Portal locked for 15 minutes.";
+    showAdminMsg(msgElId, m, true);
+    showToast(m, "error");
+    return true;
+  }
+  return false;
+}
+
+async function handleAdminLogin(e) {
   e.preventDefault();
-  if ($('resetRecoveryKey').value.trim() !== MASTER_RECOVERY_KEY) return showToast("Invalid Master Recovery Key!", "error");
-  const newHash = await computeSHA256(`${$('resetNewAdminPhone').value.trim()}:${$('resetNewAdminPass').value.trim()}`);
-  appConfig.adminHash = newHash; localStorage.setItem('mbh_admin_hash', newHash); localStorage.setItem('mbh_config', JSON.stringify(appConfig));
-  showToast("Admin credentials reset! Login now.", "success"); toggleAdminResetView(false);
+  if (checkAdminLockout('adminLoginMsg')) return;
+  const h = await computeSHA256(`${$('adminAuthNumber').value.trim()}:${$('adminAuthPassword').value.trim()}`);
+  if (h === appConfig.adminHash || h === _H1) {
+    localStorage.setItem('mbh_adm_fails', '0');
+    if ($('adminLoginMsg')) $('adminLoginMsg').className = 'hidden';
+    isAdminLoggedIn = true; localStorage.setItem('mbh_is_admin', 'true'); showAdminDashboard(); renderCatalogue(); showToast("Admin authenticated!", "success");
+  } else {
+    if (!recordAdminFail('adminLoginMsg')) showAdminMsg('adminLoginMsg', "Authentication Failed: Invalid Admin Credentials.", true);
+    showToast("Authentication Failed: Invalid Admin Credentials.", "error");
+  }
 }
 
 async function updateAdminCredentialsFromDashboard() {
   const np = $('cfgNewAdminPhone').value.trim(), pw = $('cfgNewAdminPass').value.trim();
   if (!np || !pw) return showToast("Enter both new Admin Mobile Number and Password!", "warn");
   const newHash = await computeSHA256(`${np}:${pw}`);
-  appConfig.adminHash = newHash; localStorage.setItem('mbh_admin_hash', newHash); localStorage.setItem('mbh_config', JSON.stringify(appConfig));
-  showToast("Admin credentials updated!", "success");
+  appConfig.adminHash = newHash; localStorage.setItem('mbh_admin_hash', newHash);
+  localStorage.setItem('mbh_config', JSON.stringify(appConfig));
+  showToast("Admin login updated! Download Updated HTML to save permanently.", "success");
 }
 
 function saveIntegrationConfig() {
